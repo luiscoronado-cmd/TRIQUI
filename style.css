@@ -1,0 +1,582 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-image: url(./img/fondo.jpeg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 10px;
+  color: white;
+  font-family: "Fugaz One", sans-serif;
+}
+
+h2 {
+  color: black;
+  font-family: "Archivo Black", sans-serif;
+}
+
+.scoreboard {
+  margin-bottom: 20px;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  font-family: "Archivo Black", sans-serif;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 5px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  border: 2px solid black;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.3s;
+  background-size: 300px 300px;
+}
+
+.cell-0 { background: url("img/logoazul.png") -0px -0px / 300px 300px no-repeat; }
+.cell-1 { background: url("img/logoazul.png") -100px -0px / 300px 300px no-repeat; }
+.cell-2 { background: url("img/logoazul.png") -200px -0px / 300px 300px no-repeat; }
+.cell-3 { background: url("img/logoazul.png") -0px -100px / 300px 300px no-repeat; }
+.cell-4 { background: url("img/logoazul.png") -100px -100px / 300px 300px no-repeat; }
+.cell-5 { background: url("img/logoazul.png") -200px -100px / 300px 300px no-repeat; }
+.cell-6 { background: url("img/logoazul.png") -0px -200px / 300px 300px no-repeat; }
+.cell-7 { background: url("img/logoazul.png") -100px -200px / 300px 300px no-repeat; }
+.cell-8 { background: url("img/logoazul.png") -200px -200px / 300px 300px no-repeat; }
+
+.cell:hover {
+  background: #ffcd00;
+}
+
+.cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Estilos generales para botones principales */
+button {
+  padding: 10px 20px;
+  margin-top: 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #3498db;
+  color: white;
+  cursor: pointer;
+  font-family: "Archivo Black", sans-serif;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #2980b9;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.card {
+  width: 120px;
+  height: 150px;
+  background: #3498db;
+  border: 2px solid #3498db;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.card:hover {
+  background: blue;
+  color: BLUE;
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* 🔹 Base para Popups */
+.popup {
+  display: none;
+  position: fixed;
+  z-index: 20; 
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7); 
+  backdrop-filter: blur(3px);
+}
+
+/* Base común para ventanas */
+.popup-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  max-width: 600px;
+  min-width: 300px;
+  padding: 30px;
+  border-radius: 15px;
+  font-family: "Archivo Black", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: large;
+  color: white;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* 🔹 Encabezado */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #004980;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.header-title {
+  font-size: 24px;
+  margin: 0;
+  font-weight: bold;
+  text-align: center;
+}
+
+.header-logo {
+  width: auto;
+  height: 80px;
+  object-fit: contain;
+}
+
+/* 🔹 Botón ayuda (flotante) */
+#helpBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #ff9800;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+  z-index: 5;
+}
+
+#helpBtn:hover {
+  background: #e68900;
+}
+
+/* Quitar estilos del botón para que solo se vea la imagen */
+.btn-img {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.btn-img img {
+  width: 60px;
+  height: auto;
+}
+
+/* =========================================
+   DISEÑO POPUP GANADOR
+   ========================================= */
+.popup-content.winner-theme {
+  background-color: #4e4234; 
+  border: none;
+  padding: 40px;
+  color: white;
+}
+
+.winner-icon-container {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 6px solid #ffcd00; 
+    overflow: hidden; 
+    background-color: #004980; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    margin-bottom: 10px;
+}
+
+.winner-icon-container img {
+    width: 80%;
+    height: auto;
+    object-fit: contain;
+}
+
+#winnerTitle {
+    font-family: "Archivo Black", sans-serif;
+    color: #ffcd00;
+    font-size: 36px;
+    font-style: italic;
+    text-transform: uppercase;
+    margin: 10px 0;
+    line-height: 1.1;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+#winnerBody {
+    font-size: 18px;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+#closeWinnerBtn {
+  background: linear-gradient(to bottom, #ffcd00, #e0b100);
+  color: #4e4234;
+  font-family: "Archivo Black", sans-serif;
+  font-size: 18px;
+  padding: 12px 35px;
+  border: 2px solid #ffe680;
+  border-radius: 10px;
+  box-shadow: 0 4px 0px #b38f00;
+  margin-top: 0; 
+}
+
+#closeWinnerBtn:hover {
+  background: linear-gradient(to bottom, #ffe066, #ffcd00);
+  box-shadow: 0 2px 0px #b38f00;
+  transform: translateY(2px);
+}
+
+/* =========================================
+   DISEÑO POPUP PREGUNTAS
+   ========================================= */
+#questionPopup .popup-content.question-theme {
+  background-color: #3b2e21; 
+  border: 6px solid #ffcd00; 
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+  padding: 30px;
+  width: 90%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto; 
+}
+
+.popup-title {
+  font-family: "Fugaz One", sans-serif; 
+  color: white;
+  font-size: 42px;
+  margin: 0 0 25px 0;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0px #000, -1px -1px 0px #000, 1px -1px 0px #000, -1px 1px 0px #000, 5px 5px 10px rgba(0,0,0,0.5);
+}
+
+.popup-body-flex {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px; 
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.image-frame-yellow {
+  width: 160px;
+  height: 180px;
+  border: 4px solid #ffcd00;
+  border-radius: 12px;
+  background-color: rgba(0,0,0,0.3); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+  flex-shrink: 0; 
+}
+
+.image-frame-yellow img {
+  width: auto;
+  height: 100%; 
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.question-text-area {
+  text-align: left;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+}
+
+#questionText {
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 1.4;
+}
+
+#timer {
+  font-size: 28px;
+  font-weight: bold;
+  color: #ffcd00;
+  align-self: flex-start;
+}
+
+#closeQuestionBtn {
+  background: linear-gradient(to bottom, #ffcd00, #e0b100);
+  color: #4e4234; 
+  font-family: "Archivo Black", sans-serif;
+  font-size: 20px;
+  padding: 12px 40px;
+  border: 2px solid #ffe680;
+  border-radius: 10px;
+  box-shadow: 0 4px 0px #b38f00;
+  margin-top: 10px;
+}
+
+#closeQuestionBtn:hover {
+  background: linear-gradient(to bottom, #ffe066, #ffcd00);
+  box-shadow: 0 2px 0px #b38f00;
+  transform: translateY(2px);
+}
+
+.popup-content.info-theme {
+  background-color: #4e4234; 
+  padding: 40px;
+  color: white;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 850px;
+  align-items: stretch; 
+}
+
+
+.info-flex {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+}
+
+
+.info-img-wrapper {
+  flex-shrink: 0;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #001f3f; 
+  border: 4px solid #003366; 
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.info-img-wrapper img {
+  width: 85%;
+  height: auto;
+}
+
+.info-text-wrapper {
+  flex-grow: 1;
+  text-align: left; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+.info-title {
+  font-family: "Archivo Black", sans-serif;
+  color: #ffcd00;
+  font-size: 32px;
+  font-style: italic;
+  text-transform: uppercase;
+  margin: 0 0 15px 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+
+.info-body {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0 0 25px 0;
+  color: #f0f0f0;
+}
+
+
+.info-btn-container {
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+.info-btn {
+  background-color: rgba(0,0,0,0.2); 
+  color: white;
+  border: 2px solid #ffcd00;
+  padding: 10px 30px;
+  font-size: 18px;
+  border-radius: 10px;
+  transition: all 0.3s;
+  margin-top: 0;
+}
+
+.info-btn:hover {
+  background-color: #ffcd00;
+  color: #4e4234;
+  font-weight: bold;
+  transform: scale(1.05);
+}
+
+
+@media (max-width: 768px) {
+  .popup-content.info-theme {
+    width: 90%;
+    padding: 20px;
+  }
+  .info-flex {
+    flex-direction: column;
+    text-align: center;
+  }
+  .info-text-wrapper {
+    text-align: center;
+    align-items: center;
+  }
+  .info-btn-container {
+    justify-content: center;
+  }
+  .info-img-wrapper {
+    width: 140px;
+    height: 140px;
+  }
+  .info-title {
+    font-size: 24px;
+  }
+  .info-body {
+    font-size: 16px;
+  }
+}
+/* --- ESTILOS DE LA PANTALLA DE INICIO --- */
+
+.inicio-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Usamos un fondo oscuro o tu imagen de fondo para cubrir el juego */
+  background: url('img/fondo.jpeg') no-repeat center center/cover; 
+  z-index: 9999; /* Asegura que esté encima de todo */
+  display: flex;
+  justify-content: flex-end; /* Alinea la caja a la derecha como en la imagen */
+  align-items: center; /* Centra verticalmente */
+  padding-right: 10%; /* Espacio desde el borde derecho */
+  box-sizing: border-box;
+}
+
+/* La caja marrón (Start Box) */
+.inicio-caja {
+  background-color: #4b3b2f; /* Color café oscuro similar a la imagen */
+  padding: 50px;
+  border-radius: 30px; /* AQUÍ ESTÁN LOS BORDES OVALADOS */
+  text-align: right; /* Texto alineado a la derecha */
+  box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* Alinea elementos internos a la derecha */
+  width: 400px;
+}
+
+/* Título */
+.inicio-titulo {
+  font-family: "Archivo Black", sans-serif; /* Tu fuente actual */
+  font-style: italic; /* Letra inclinada */
+  font-size: 48px;
+  line-height: 1.1;
+  color: white;
+  margin: 0 0 30px 0;
+  text-transform: uppercase;
+}
+
+/* Botón Duelo 2 Jugadores */
+.btn-estilo-imagen {
+  background: transparent;
+  border: 3px solid #ffcd00; /* Borde amarillo */
+  color: white;
+  font-family: "Archivo Black", sans-serif;
+  font-size: 18px;
+  padding: 15px 30px;
+  border-radius: 15px; /* Bordes redondeados en el botón */
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+  text-transform: uppercase;
+}
+
+.btn-estilo-imagen:hover {
+  background: #ffcd00;
+  color: #4b3b2f;
+  transform: scale(1.05);
+}
+
+
+.logo-esquina {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 120px; 
+  height: auto;
+}
+
+
+@media (max-width: 768px) {
+  .inicio-overlay {
+    justify-content: center;
+    padding-right: 0;
+    background-position: center;
+  }
+  .inicio-caja {
+    align-items: center;
+    text-align: center;
+    width: 80%;
+  }
+}

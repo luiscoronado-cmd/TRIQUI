@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patriotas vs Realistas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+<div id="pantallaInicio" class="inicio-overlay">
+  <img src="img/Museo-Ruta-de-la-Libertad-Logo.png" class="logo-esquina" alt="Logo Museo">
+  
+  <div class="inicio-caja">
+    <h1 class="inicio-titulo">Realistas <br>VS<br>Patriotas<br>¿Quién ganará?</h1>
+    <button id="btnJugar" class="btn-estilo-imagen">Iniciar Duelo</button>
+  </div>
+</div>
+
+
+
+
+  <div class="scoreboard">
+    <span id="scorePatriotas">PATRIOTAS: 0</span>
+    <span id="scoreEspanoles">REALISTAS: 0</span>
+  </div>
+
+  <div class="board" id="board"></div>
+  <button id="resetBtn">REINICIAR JUEGO</button>
+
+  <div id="winnerPopup" class="popup">
+    <div class="popup-content winner-theme">
+      <div class="winner-icon-container">
+        <img id="winnerIcon" src="" alt="Icono Ganador">
+      </div>
+      <h2 id="winnerTitle">TÍTULO GANADOR</h2>
+      <p id="winnerBody">Descripción del resultado</p>
+      <button id="closeWinnerBtn" onclick="closePopup()">CERRAR</button>
+    </div>
+  </div>
+
+  <h2>Preguntas</h2>
+  <div class="cards">
+    <div class="card" onclick="showQuestion(0)"><img src="img/Museo-Ruta-de-la-Libertad-Logo.png" alt="Pregunta 1"></div>
+    <div class="card" onclick="showQuestion(1)"><img src="img/Museo-Ruta-de-la-Libertad-Logo.png" alt="Pregunta 2"></div>
+    <div class="card" onclick="showQuestion(2)"><img src="img/Museo-Ruta-de-la-Libertad-Logo.png" alt="Pregunta 3"></div>
+    <div class="card" onclick="showQuestion(3)"><img src="img/Museo-Ruta-de-la-Libertad-Logo.png" alt="Pregunta 4"></div>
+    <div class="card" onclick="showQuestion(4)"><img src="img/Museo-Ruta-de-la-Libertad-Logo.png" alt="Pregunta 5"></div>
+  </div>
+
+  <div id="questionPopup" class="popup">
+    <div class="popup-content question-theme">
+      <h2 class="popup-title">¡PREGUNTA!</h2>
+      <div class="popup-body-flex">
+        <div class="image-frame-yellow">
+           <img id="soldado-popup" src="img/aris saluda.gif" alt="saludo de aris">
+        </div>
+        <div class="question-text-area">
+           <span id="questionText"></span>
+           <div id="timer">⏳ 30 ⏳</div>  
+        </div>
+      </div>
+      <button id="closeQuestionBtn" onclick="closeQuestionPopup()">RESPONDER</button>
+    </div>
+  </div>
+
+  <img id="helpBtn" class="btn-img" src="img/ayuda.gif" alt="Ayuda" class="help-icon"> 
+  
+  <div id="helpPopup1" class="popup">
+    <div class="popup-content info-theme">
+      <div class="info-flex">
+        <div class="info-img-wrapper">
+          <img src="img/aris saluda.gif" alt="Aris Saludando">
+        </div>
+        <div class="info-text-wrapper">
+          <h3 class="info-title">¡CÓMO JUGAR!</h3>
+          <p class="info-body">Selecciona una casilla para colocar tu símbolo. El primero en alinear 3 gana la ronda. ¡Prepárate para la batalla estratégica!</p>
+          <div class="info-btn-container">
+             <button class="info-btn" id="nextHelp">Continuar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="helpPopup2" class="popup">
+    <div class="popup-content info-theme">
+      <div class="info-flex">
+        <div class="info-img-wrapper">
+          <img src="img/aris es ofocoal.gif" alt="Capitán">
+        </div>
+        <div class="info-text-wrapper">
+          <h3 class="info-title">¡REGLAS DEL DUELO!</h3>
+          <p class="info-body">El juego es al mejor de 5 rondas. La persona que gana la ronda, selecciona una carta de pregunta. ¿QUÉ BANDO GANARÁ?</p>
+          <div class="info-btn-container">
+             <button class="info-btn" id="closeHelp">Entendido</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
